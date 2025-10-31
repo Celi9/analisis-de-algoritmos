@@ -1,0 +1,28 @@
+package main;
+
+
+public class Maximun_Path_Sum {
+	
+	public static void main (String [] args) {
+		
+		int [][] triangulo_nros;
+		int sum_max = 0;
+		if(triangulo_nros.length > 1) {
+			
+		} else if(triangulo_nros != null) {
+			sum_max = triangulo_nros [1][1];
+		}
+		
+		System.out.println(sum_max);
+		
+	}
+
+	
+	public int max_path_sum (int[][] triangulo, int sum, int posicionEnFila) {
+		
+		
+	
+	}
+	
+	
+}

@@ -1,0 +1,425 @@
+
+package jerarquicas;
+
+import lineales.dinamicas.Cola;
+import lineales.dinamicas.Lista;
+
+/**
+ *
+ * @author Gramajo Celina
+ */
+public class ArbolBin {
+
+    // Atributos
+    private NodoArbol raiz;
+
+    // Constructor vacio
+    public ArbolBin() {
+        // Crea una instancia vacia de ArbolBin
+        this.raiz = null;
+    }
+
+    
+    public int maximum_path_sum () {
+    	// Retorna la suma del camino máximo
+    	
+    	int sum_max = 0;
+    	
+    	if (this.raiz != null) {
+    		sum_max = maximun_path_sum_aux(this.raiz);
+    	}    	
+    	
+    	return sum_max;
+    }
+    
+    
+    private int maximun_path_sum_aux(NodoArbol nodoActual) {
+    	int max = 0;
+    	
+    	if (nodoActual.getDerecho().getElem() > nodoActual.getIzquierdo().getElem()) {
+    		max = nodoActual.getElem() + maximun_path_sum_aux(nodoActual.getDerecho()); 
+    	} else {
+    		max = nodoActual.getElem() + maximun_path_sum_aux(nodoActual.getIzquierdo());
+    	}
+    	
+    	return max;
+    }
+    
+    
+    
+    public boolean insertar(int elemNuevo, int elemPadre, char lugar) {
+        /* Inserta elemNuevo como hijo del primer nodo encontrado en preorden 
+        igual a elemPadre, como hijo izquierdo (I) o derecho (D), según
+        lo indique el parametro lugar */
+
+        Boolean exito = true;
+
+        if (this.raiz == null) { // caso especial: insetar cuando el arbol esta vacio
+            // crea un nodo nuevo y lo enlaza a la raiz del arbol
+            this.raiz = new NodoArbol(elemNuevo);
+        } else {
+            // si no esta vacio, busca al padre
+            NodoArbol nodoPadre = obtenerNodo(this.raiz, elemPadre);
+            if (nodoPadre != null) {
+                if (lugar == 'I' && nodoPadre.getIzquierdo() == null) {
+                    //si el padre existe y no tiene HI se lo agrega
+                    nodoPadre.setIzquierdo(new NodoArbol(elemNuevo));
+                } else {
+                    if (lugar == 'D' && nodoPadre.getDerecho() == null) {
+                        //si el padre existe y no tiene HD se lo agrega
+                        nodoPadre.setDerecho(new NodoArbol(elemNuevo));
+                    } else {
+                        // si el padre no existe o ya tiene ese hijo, da error
+                        exito = false;
+                    }
+                }
+            } else {
+                exito = false;
+            }
+        }
+        return exito;
+    }
+
+    private NodoArbol obtenerNodo(NodoArbol n, elem buscado) {
+        //Metodo PRIVADO que busca un elemento y devuelve el nodo que lo contiene.
+        //Si no se encuentra buscado devuelve null.
+
+        NodoArbol resultado = null;
+        if (n != null) {
+            if (n.getElem().equals(buscado)) {
+                // si el buscado es n, lo devuelve
+                resultado = n;
+            } else {
+                // no es el buscado: busca primero en el HI
+                resultado = obtenerNodo(n.getIzquierdo(), buscado);
+                if (resultado == null) {
+                    // si no lo encuentra en el HI, busca en HD
+                    resultado = obtenerNodo(n.getDerecho(), buscado);
+                }
+            }
+        }
+        return resultado;
+    }
+
+    public boolean esVacio() {
+        // Verifica si el arbol esta vacio
+        // Si lo esta devuelve true, en caso contrario retorna false
+
+        boolean vacio = true;
+        if (this.raiz != null) {
+        // el arbol no esta vacio
+            vacio = false;
+        }
+        return vacio;
+    }
+
+    public int altura() {
+        // Retorna la altura del arbol, considerando que un arbol vacio tiene altura -1
+
+        int altura = retornarAltura(this.raiz);
+        return altura;
+    }
+
+    private int retornarAltura(NodoArbol nodo) {
+
+        int alt = -1;
+        if (nodo != null) {
+            alt = Math.max(retornarAltura(nodo.getIzquierdo()), retornarAltura(nodo.getDerecho())) + 1;
+        }
+        return alt;
+    }
+
+    public int nivel(int elem) {
+        // Devuelve el nivel de un elemento en el arbol. 
+        // Si el elemento no existe en el arbol devuelve -1
+
+        int nivel = nivelAux(this.raiz, elem, 0);
+
+        return nivel;
+    }
+
+    private int nivelAux(NodoArbol n, int elem, int nivel) {
+        // Metodo PRIVADO recorre el arreglo comparando el elemento contenido en cada nodo con el elemento buscado.
+        // Devuelve el nivel de la primer aparición del elemento buscado, en caso contrario retorna -1.
+
+        int res = -1;
+        if (n != null) {
+            
+            if (n.getElem().equals(elem)) {
+                res = nivel;
+            } else {
+                res = nivelAux(n.getIzquierdo(), elem, nivel + 1);                
+                if (res == -1) {
+                    res = nivelAux(n.getDerecho(), elem, nivel + 1);
+                }
+            }
+        }
+        return res;
+    }
+
+//    public int padre(int elem) {
+//        //Dado un elemento devuelve el valor almacenado en su nodo padre (busca la primera aparicion del elemento)
+//
+//        int elemPadre = 0;
+//        if (this.raiz != null && !(this.raiz.getElem().equals(elem))) {
+//            // si el arbol no esta vacio y el elemento que guarda raiz no es igual a elem
+//            elemPadre = padreAux(this.raiz, elem);
+//
+//        }
+//        return elemPadre;
+//    }
+//
+//    private Object padreAux(NodoArbol padre, Object buscado) {
+//        // Verifica si el nodo padre tiene hijo izquierdo y lo compara con el elemento buscado. Repite el proceso con hijo derecho del nodo.
+//        // Si el elemento guardado en alguno de los nodos hijo coincide con el buscado retorna el valor almacenado en n (nodo padre).
+//        // En caso de no encontrar un nodo que cumpla las condiciones retorna null.
+//
+//        Object res = -1;
+//        if (padre != null) {
+//            
+//            if (padre.getIzquierdo() != null) {
+//                if (padre.getIzquierdo().getElem().equals(buscado)) {
+//                    res = padre.getElem();
+//                } else {
+//                    res = padreAux(padre.getIzquierdo(), buscado);
+//                }
+//            }
+//            if ((res.equals(-1)) && padre.getDerecho() != null) {
+//                if (padre.getDerecho().getElem().equals(buscado)) {
+//                    res = padre.getElem();
+//                } else {
+//                    res = padreAux(padre.getDerecho(), buscado);
+//                }
+//            }
+//
+//        }
+//
+//        return res;
+//    }
+
+    public Lista listarPreorden() {
+        // Genera y devuelve una lista de los elementos del arbol en el recorrido preorden
+
+        Lista lista = new Lista();
+        listarPreordenAux(lista, this.raiz);
+        return lista;
+    }
+
+    private void listarPreordenAux(Lista l, NodoArbol n) {
+        // Metodo PRIVADO realiza recorrido del arbol en inorden y almacena los elementos en una lista 
+
+        if (n != null) {
+            l.insertar(n.getElem(), l.longitud() + 1);
+            listarPreordenAux(l, n.getIzquierdo());
+            listarPreordenAux(l, n.getDerecho());
+        }
+
+    }
+
+    public Lista listarPosorden() {
+        // Genera y devuelve una lista de los elementos del arbol en el recorrido posorden
+
+        Lista lista = new Lista();
+        listarPosordenAux(lista, this.raiz);
+        return lista;
+    }
+
+    private void listarPosordenAux(Lista l, NodoArbol n) {
+        // Metodo PRIVADO realiza recorrido del arbol en posorden y almacena los elementos en una lista 
+
+        if (n != null) {
+            listarPosordenAux(l, n.getIzquierdo());
+            listarPosordenAux(l, n.getDerecho());
+            l.insertar(n.getElem(), l.longitud() + 1);
+        }
+
+    }
+
+    public Lista listarInorden() {
+        // Genera y devuelve una lista de los elementos del arbol en el recorrido inorden 
+
+        Lista lista = new Lista();
+        listarInordenAux(lista, this.raiz);
+        return lista;
+    }
+
+    private void listarInordenAux(Lista l, NodoArbol n) {
+        // Metodo PRIVADO realiza recorrido del arbol en inorden y almacena los elementos en una lista 
+
+        if (n != null) {
+            listarInordenAux(l, n.getIzquierdo());
+            l.insertar(n.getElem(), l.longitud() + 1);
+            listarInordenAux(l, n.getDerecho());
+
+        }
+
+    }
+
+    public Lista listarPorNivel() {
+        // Genera y devuelve una lista de los elementos del arbol recorridos por niveles 
+
+        Lista l = new Lista();
+        if (this.raiz != null) {
+            l = listarPorNivelAux();
+        }
+        return l;
+    }
+
+    private Lista listarPorNivelAux() {
+
+        Lista l = new Lista();
+        Cola Q = new Cola();
+
+        Q.poner(this.raiz);
+        while (!(Q.esVacia())) {
+            NodoArbol nodoActual = (NodoArbol) Q.obtenerFrente();
+            Q.sacar();
+            l.insertar(nodoActual.getElem(), l.longitud() + 1);
+            if (nodoActual.getIzquierdo() != null) {
+                Q.poner(nodoActual.getIzquierdo());
+            }
+            if (nodoActual.getDerecho() != null) {
+                Q.poner(nodoActual.getDerecho());
+            }
+        }
+        return l;
+
+    }
+
+    public void vaciar() {
+        // Quita todos los elementos del arbol
+
+        this.raiz = null;
+    }
+
+    public Lista obtenerAncestros(int elem) {
+        // crea y retorna una lista con todos los ancestros del elemento recibido por parametro
+        // si el arbol esta vacio, el elemento no se encuentra almacenado en la estructura o, si este 
+        //coincide con la raiz del arbol, retorna una lista vacia
+        
+        Lista l = new Lista();
+
+        if (this.raiz != null && !(this.raiz.getElem().equals(elem))) {
+            // si el arbol no esta vacio y el elemento que guarda no es igual a elem
+            obtenerAncestrosAux(l, this.raiz, elem);
+        }
+        return l;
+    }
+
+    private boolean obtenerAncestrosAux(Lista l, NodoArbol nodoActual, int buscado) {
+        /* Metodo PRIVADO auxiliar. Recorre el arbol en busca del nodo que contenga al elemento 
+        buscado y una vez encontrado comienza a agregar sus ancestros a la Lista l */
+        
+        boolean encontrado = false;
+        // variable que permite enviar información durante los distintos llamados recursivos
+        // acerca del estado de la busqueda. Si es false, la busqueda debe continuar
+        
+
+        if (nodoActual.getElem().equals(buscado)) {
+            // se encontro al nodo que contiene el elemento buscado
+            encontrado = true;
+            
+        } else {
+            // si nodoActual tiene HI contunua la busqueda con ese nodo hijo
+            if (nodoActual.getIzquierdo() != null) {
+                // si nodoActual tiene HI hace el llamado recursivo
+                encontrado = obtenerAncestrosAux(l, nodoActual.getIzquierdo(), buscado);
+            }
+
+            if (encontrado == false) {
+                // si aun no se encontro el elemento por el lado izquierdo 
+                // lo busca en el derecho
+                if (nodoActual.getDerecho() != null) {
+                    // si nodoActual tiene HD hace el llamado recursivo
+                    encontrado = obtenerAncestrosAux(l, nodoActual.getDerecho(), buscado);
+                }
+            }
+            
+            if (encontrado == true) {
+                // si ya encontro el elemento buscado 
+                // inserta el elemento de nodoActual en la siguiente posicion de la lista
+                l.insertar(nodoActual.getElem(), l.longitud() + 1);
+            }
+        }
+
+        return encontrado;
+    }
+
+    @Override
+    public ArbolBin clone() {
+        //Crea y retorna un arbol que es equivalente al arbol original
+
+        ArbolBin clon = new ArbolBin();
+
+        if (this.raiz != null) {
+            clon.raiz = cloneAux(this.raiz);
+        }
+        
+        return clon;
+    }
+
+    private NodoArbol cloneAux(NodoArbol n) {
+
+        NodoArbol nuevo = new NodoArbol(n.getElem());
+
+        if (n.getIzquierdo() != null) {
+            nuevo.setIzquierdo(cloneAux(n.getIzquierdo()));
+        }
+        if (n.getDerecho() != null) {
+            nuevo.setDerecho(cloneAux(n.getDerecho()));
+        }
+        return nuevo;
+    }
+    
+    @Override
+    public String toString() {
+        /* Genera y devuelve una cadena de caracteres que indica cuál es el nodo
+        raiz del arbol y quienes son los hijos de cada nodo **/
+
+        String s = "Raiz-->" + toStringAux(this.raiz);
+
+        return s;
+    }
+
+    private String toStringAux(NodoArbol n) {
+        /* Recorre el arbol en preorden y retorna una cadena con la informacion
+        de todos los nodos del arbol **/
+
+        String s = "";
+        if (n != null) {
+
+            s += infoNodoACadena(n);
+            s += toStringAux(n.getIzquierdo());
+            s += toStringAux(n.getDerecho());
+        }
+        return s;
+
+    }
+
+    private String infoNodoACadena(NodoArbol n) {
+        //Genera y retorna la cadena que indica el elemento y los hijos de cada nodo
+
+        String c = "";
+        if (n != null) {
+
+            c += "\t" + n.getElem() + "\tHI: ";
+
+            if (n.getIzquierdo() != null) {
+                c += (n.getIzquierdo()).getElem() + "\tHD: ";
+            } else {
+                c += "-\tHD: ";
+            }
+
+            if (n.getDerecho() != null) {
+                c += n.getDerecho().getElem() + "\n";
+            } else {
+                c += "-\n";
+            }
+
+        }
+
+        return c;
+    }
+
+}
+

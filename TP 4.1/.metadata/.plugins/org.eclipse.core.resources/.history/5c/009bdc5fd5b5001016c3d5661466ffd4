@@ -1,0 +1,30 @@
+package main;
+
+public class Ejercicio_2_1_i {
+	
+	
+	
+	public int max_path_sum (int [][] triangulo_nros) {		
+		
+		int sum_max = 0;
+		if(triangulo_nros != null) {
+			if
+		}
+		
+		return sum_max;
+	}
+
+	
+	public int max_path_sum_aux (int[][] triangulo, int i, int j) {
+		
+		int sum_max = 0;
+		
+		if () {
+			
+		}
+		
+		return sum_max;
+	}
+	
+	
+}

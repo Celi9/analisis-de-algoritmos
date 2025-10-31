@@ -1,0 +1,40 @@
+package main;
+
+public class Ejercicio_2_1_i {
+
+	public int max_path_sum(int[][] trianguloNros) {
+
+		int sum_max = -1;
+		if (trianguloNros != null) {
+			if (trianguloNros.length > 1) {
+				sum_max = max_path_sum_aux(trianguloNros, 0, 0);
+			} else {
+				sum_max = trianguloNros[0][0];
+			}
+		}
+		return sum_max;
+	}
+
+	public int max_path_sum_aux(int[][] trianguloNros, int i, int j) {
+
+		int sum_max = trianguloNros[i][j];
+
+		if (i < trianguloNros.length - 1) {
+			if (trianguloNros[i + 1][j] > trianguloNros[i + 1][j + 1]) {
+				sum_max += max_path_sum_aux(trianguloNros, i + 1, j);
+			} else {
+				sum_max += max_path_sum_aux(trianguloNros, i + 1, j + 1);
+			}
+		}
+		return sum_max;
+	}
+	
+	private boolean esTrianguloRegular(int [][] triangulo) {
+		
+		boolean esRegular = false;
+		
+		
+		for (int i = 0; i<triangulo.length -1 ; i++){}
+		}
+	return esRegular;
+}

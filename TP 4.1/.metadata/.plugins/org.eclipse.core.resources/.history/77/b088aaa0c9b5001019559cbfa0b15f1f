@@ -1,0 +1,42 @@
+package jerarquicas;
+
+/**
+ *
+ * @author Celina Gramajo
+ */
+class NodoArbol {
+    
+    //Atributos
+    private int elem;
+    private NodoArbol izquierdo;
+    private NodoArbol derecho;
+    
+    //Constructor
+    public NodoArbol(int elto){
+        this.elem = elto;
+    }
+    
+    public int getElem(){
+        return this.elem;
+    }
+    
+    public NodoArbol getIzquierdo(){
+        return this.izquierdo;
+    }
+    
+    public NodoArbol getDerecho(){
+        return this.derecho;
+    }
+    
+    public void setElem(int elto){
+        this.elem = elto;
+    }
+    
+    public void setIzquierdo(NodoArbol izq){
+        this.izquierdo = izq;
+    }
+    
+    public void setDerecho(NodoArbol der){
+        this.derecho = der;
+    }
+}

@@ -1,0 +1,4 @@
+INDEX VERSION 1.131+C:\Users\Usuario\OneDrive\Desktop\Analisis de algoritmos\TP 4.1\.metadata\.plugins\org.eclipse.jdt.core
+223218878.index
+1865797976.index
+3961905984.index
